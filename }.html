@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menú tipo Netflix</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #141414;
+      color: white;
+    }
+
+    header {
+      background: #000;
+      padding: 10px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 24px;
+      font-weight: bold;
+      color: red;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 16px;
+    }
+
+    /* Submenú */
+    .submenu {
+      position: relative;
+    }
+
+    .submenu ul {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: #111;
+      padding: 10px;
+      list-style: none;
+      margin: 0;
+      border-radius: 5px;
+    }
+
+    .submenu ul li {
+      margin: 5px 0;
+    }
+
+    .submenu ul li a {
+      color: white;
+      font-size: 14px;
+    }
+
+    .submenu:hover ul {
+      display: block;
+    }
+
+    /* Menú hamburguesa */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      background: white;
+      height: 3px;
+      width: 25px;
+      margin: 4px;
+      border-radius: 5px;
+      transition: 0.3s;
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: #111;
+        width: 200px;
+        padding: 20px;
+      }
+
+      nav.show {
+        display: flex;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .submenu ul {
+        position: static;
+      }
+    }
+    .carousel-section {
+            padding-top: 70px;
+            overflow: hidden;
+        }
+        
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 80vh;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .carousel-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            transition: transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .carousel-slide {
+            flex-shrink: 0;
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .carousel-indicators {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 1;
+        }
+
+        .indicator {
+            width: 10px;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background 0.4s ease, transform 0.4s ease;
+        }
+
+        .indicator.active {
+            background: #3498db;
+            transform: scale(1.4);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+        }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">NETFLIX</div>
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <nav id="menu">
+      <a href="#">Inicio</a>
+      <div class="submenu">
+        <a href="#">Peliculas▾</a>
+        <ul>
+          <li><a href="accion.html">Acción</a></li>
+          <li><a href="comedia.html">Comedia</a></li>
+          <li><a href="drama.html">Drama</a></li>
+          <li><a href="terror.html">Terror</a></li>
+        </ul>
+      </div>
+      <div class="submenu">
+        <a href="#">Series ▾</a>
+        <ul>
+          <li><a href="series accion.html">Acción</a></li>
+          <li><a href="series comedia.html">Comedia</a></li>
+          <li><a href="series drama.html">Drama</a></li>
+          <li><a href="series terror.html">Terror</a></li>
+        </ul>
+      </div>
+      <a href="documentales.html">Documental</a>
+    </nav>
+  </header>
+
+  <main class="carousel-section">
+        <div class="carousel-container">
+            <div class="carousel-track">
+                <div class="carousel-slide"><img src="accion 4.jpg" alt="Imagen de carrusel 1"></div>
+                <div class="carousel-slide"><img src="terro2.jpg" alt="Imagen de carrusel 2"></div>
+                <div class="carousel-slide"><img src="comedia1.jpg" alt="Imagen de carrusel 3"></div>
+                <div class="carousel-slide"><img src="romance1.jpg" alt="Imagen de carrusel 4"></div>
+            </div>
+
+            <div class="carousel-indicators">
+                <div class="indicator active"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+                <div class="indicator"></div>
+            </div>
+        </div>
+    </main>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("menu").classList.toggle("show");
+    }
+    const track = document.querySelector('.carousel-track');
+        const slides = Array.from(track.children);
+        const indicators = Array.from(document.querySelectorAll('.carousel-indicators .indicator'));
+        
+        let slideIndex = 0;
+        let autoplayInterval;
+        const autoplayDelay = 5000;
+
+        function moveToSlide(index) {
+            const slideWidth = slides[0].offsetWidth;
+            track.style.transform = `translateX(-${slideWidth * index}px)`;
+            updateIndicators(index);
+        }
+
+        function updateIndicators(index) {
+            indicators.forEach(indicator => indicator.classList.remove('active'));
+            indicators[index].classList.add('active');
+        }
+
+        function startAutoplay() {
+            autoplayInterval = setInterval(() => {
+                slideIndex = (slideIndex + 1) % slides.length;
+                moveToSlide(slideIndex);
+            }, autoplayDelay);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            startAutoplay();
+        });
+
+        window.addEventListener('resize', () => {
+            moveToSlide(slideIndex);
+        });
+    
+  </script>
+</body>
+</html>
